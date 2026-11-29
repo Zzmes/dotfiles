@@ -6,6 +6,8 @@
 vim.keymap.set("n", "|", "<C-W>v", { desc = "Split Window Right", remap = true })
 vim.keymap.set("n", "_", "<C-W>s", { desc = "Split Window Below", remap = true })
 
+vim.keymap.set("n", "<C-,>", LazyVim.pick("live_grep"), { desc = "Grep (Root Dir)" })
+
 vim.keymap.set("n", "<leader>gt", function()
   if vim.fn.executable("tig") == 0 then
     vim.notify("Tig is not installed or is not on PATH", vim.log.levels.WARN)

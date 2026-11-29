@@ -4,7 +4,7 @@ return {
     spec = {
       { "<leader>;", icon = { icon = "󰙅", color = "cyan" } },
       { "<leader>K", desc = "Keyword Help", icon = { icon = "", color = "cyan" } },
-      { "<leader>a", group = "AI", icon = { icon = "󰚩", color = "purple" }, mode = { "n", "x" } },
+      { "<leader>a", group = "Agent", icon = { icon = "󰚩", color = "purple" }, mode = { "n", "x" } },
       { "<leader>as", icon = { icon = "󰙴", color = "green" } },
     },
     icons = {
