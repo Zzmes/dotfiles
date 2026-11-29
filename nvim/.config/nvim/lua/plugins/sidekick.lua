@@ -28,9 +28,7 @@ return {
         layout = "float",
         float = { width = terminal_float.scale, height = terminal_float.scale, border = "rounded" },
         config = function(terminal)
-          local name = terminal.tool.name
-          local labels = { claude = "Claude Code", opencode = "OpenCode", amazon_q = "Amazon Q" }
-          terminal.opts.float.title = " " .. (labels[name] or name:gsub("^%l", string.upper)) .. " "
+          terminal.opts.float.title = require("config.terminal_ui").ai_title(terminal.tool.name)
           vim.api.nvim_create_autocmd("WinEnter", {
             group = terminal.group,
             callback = function()

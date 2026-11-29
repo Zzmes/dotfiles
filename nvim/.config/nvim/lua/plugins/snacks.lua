@@ -18,6 +18,15 @@ return {
     },
     picker = {
       sources = {
+        select = {
+          kinds = {
+            sidekick_cli = {
+              title = " AI Terminal",
+              layout = { layout = { min_width = 32, max_width = 76, border = "rounded" } },
+              format = function(item) return require("config.terminal_ui").format_ai(item) end,
+            },
+          },
+        },
         explorer = {
           ignored = true,
           toggles = { ignored = false },
