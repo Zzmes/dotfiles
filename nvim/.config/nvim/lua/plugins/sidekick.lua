@@ -19,6 +19,40 @@ local function toggle_ai_cli()
   end
 end
 
+local function cycle_ai_cli()
+  local sessions = vim.tbl_filter(function(terminal)
+    return terminal:is_running()
+  end, require("sidekick.cli.terminal").sessions())
+  if #sessions == 0 then
+    select_ai_cli()
+    return
+  end
+
+  -- Keep the cycle stable as switching updates the last-focused timestamp.
+  table.sort(sessions, function(a, b)
+    return a.ctime < b.ctime
+  end)
+  local current = 1
+  for index, terminal in ipairs(sessions) do
+    if terminal:is_focused() then
+      current = index
+      break
+    end
+    if terminal.atime > sessions[current].atime then
+      current = index
+    end
+  end
+
+  local next_terminal = sessions[current % #sessions + 1]
+  local tab = vim.api.nvim_get_current_tabpage()
+  next_terminal:focus()
+  for _, terminal in ipairs(sessions) do
+    if terminal ~= next_terminal and terminal:is_open() and vim.api.nvim_win_get_tabpage(terminal.win) == tab then
+      terminal:hide()
+    end
+  end
+end
+
 return {
   "folke/sidekick.nvim",
   opts = {
@@ -57,6 +91,7 @@ return {
     { "<leader>as", select_ai_cli, desc = "Select AI CLI" },
     { "<A-a>", select_ai_cli, desc = "Select AI CLI" },
     { "<C-.>", toggle_ai_cli, mode = { "n", "t" }, desc = "Toggle AI CLI" },
+    { "<C-;>", cycle_ai_cli, mode = { "n", "t" }, desc = "Next Agent" },
     {
       "<leader>af",
       function()

@@ -5,6 +5,7 @@ window-height = 55
 
 # Font and spacing
 font-family="Maple-Mono-NF-CN"
+font-codepoint-map = U+F5000=Tmux Lucide GPU
 font-size = 13
 font-thicken = true
 font-thicken-strength = 100
