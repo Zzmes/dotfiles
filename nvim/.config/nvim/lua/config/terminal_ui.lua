@@ -4,6 +4,7 @@ local M = {}
 local tools = {
   aider = { "󱍓", "Aider", "MiniIconsGreen" },
   amazon_q = { "", "Amazon Q", "MiniIconsOrange" },
+  antigravity = { "󰊭", "Antigravity", "MiniIconsAzure" },
   claude = { "󰛄", "Claude Code", "MiniIconsOrange" },
   codex = { "󰞷", "Codex", "MiniIconsCyan" },
   copilot = { "", "Copilot", "MiniIconsGrey" },
