@@ -108,7 +108,7 @@ gpu_usage() {
 host_os=$(uname -s)
 
 # A Ghostty client with the local companion font can draw the wider GPU glyph.
-gpu_icon=GPU
+gpu_icon='󰢮'
 if [ "${1-}" = xterm-ghostty ] && [ -r "$HOME/Library/Fonts/TmuxLucideGPU.ttf" ]; then
   gpu_icon='󵀀'
 fi
