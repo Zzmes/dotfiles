@@ -119,7 +119,7 @@ print_metric() {
 
 resource_samples | while read -r cpu memory; do
   print_metric '#ef9f76' '' "$cpu"
-  print_metric '#ca9ee6' '' "$memory"
+  print_metric '#ca9ee6' '' "$memory"
   print_metric '#a6d189' "$gpu_icon" "$(gpu_usage)"
   printf '\n'
 done
