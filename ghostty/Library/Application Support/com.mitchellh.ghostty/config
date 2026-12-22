@@ -49,5 +49,3 @@ mouse-scroll-multiplier = precision:1,discrete:1
 
 # Forward Alt+A to Neovim even when Option produces a character.
 keybind = alt+key_a=esc:a
-
-config-file = ?desktop-wallpaper.local.conf
